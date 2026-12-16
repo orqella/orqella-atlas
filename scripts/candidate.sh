@@ -17,6 +17,10 @@ test ! -e dist
 "$ORQELLA" shell pack "$work/build" --connect-report "$work/report.json" --output dist >/dev/null
 bash scripts/verify.sh "shell-v$version" dist candidate
 archive="$PWD/dist/orqella-shell-$version.tar.gz"
+"$ORQELLA" shell verify "$archive" >/dev/null
+mkdir "$work/static"
+tar -xzf "$archive" -C "$work/static" --no-same-owner
+node "$kit/conformance/boundaries.mjs" product "$work/static/web"
 sh "$src/check.sh" "$kit" "$archive" > "$work/runs.jsonl"
 node "$kit/conformance/matrix.mjs" "$ORQELLA" "$archive" "$work/runs.jsonl" > matrix.json
 jq -se '
