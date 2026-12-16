@@ -1,0 +1,4 @@
+/dist/
+/matrix.json
+*.key
+*.minisig
