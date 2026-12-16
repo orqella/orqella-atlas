@@ -4,7 +4,7 @@
   "connect": "74ece08cf56ed175ae9ac31aaa9d3e98fc9123a1",
   "daemon": "0.21.0",
   "kit": "0.1.0",
-  "kit_sha256": "9283e0085a37b0537278f73fd37a0dd3e1c6582c70271c3844cf6cb55548263c",
+  "kit_sha256": "dc8066e26c7e28d7cdb0ac2a5c03c7989ac46152adb966dd27a87064c898ef44",
   "playwright": "1.64.1",
   "archive_sha256": "ff43bab72315c61e187673a7d4f5887d4c316d67150bc1f8379f81ba9d00adf6",
   "manifest_sha256": "51441a09a00a1cba605dbda944cedc4d4674e03be619748a10994f53de1bff84"
