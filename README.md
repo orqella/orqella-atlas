@@ -7,15 +7,19 @@ Atlas has its own signing identity and update channel.
 
 ## Install a published release
 
-Use Orqella 0.21.0 or later with HTTP 1.1 and client adapter 1. Obtain
-`atlas.pub` from the reviewed release tag and compare the key with the
-publisher through a trusted channel. **The first public key and release are
-pending.** The official update key in this repository verifies build tools
-only. It cannot authenticate Atlas.
+Use Orqella 0.21.0 or later with HTTP 1.1 and client adapter 1. Save
+[`atlas.pub`](atlas.pub) from the reviewed release tag. Confirm the SHA-256
+fingerprint with the publisher through a trusted channel before using it.
+The official update key in this repository verifies build tools only.
+It cannot authenticate Atlas.
 
-Once the key and release are available, run this on the serving hub:
+On the serving hub, verify the key file and request a review of the signed
+release. The publisher command expects the second line of `atlas.pub`,
+not the fingerprint.
 
 ```sh
+set -e
+printf '%s  atlas.pub\n' e66f92e983fd41abca0dbf02ffa0b8b14fc3a387a8f3a4eaeb748ab32cc585ea | sha256sum -c -
 key=$(sed -n '2p' atlas.pub)
 orqella shell publisher io.orqella.examples.atlas orqella/orqella-atlas "$key"
 ```
