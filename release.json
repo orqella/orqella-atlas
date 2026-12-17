@@ -1,10 +1,10 @@
 {
   "version": "0.1.0",
-  "source": "fe42cf92fe3688576c533ac2b81a94bd9c6285c6",
+  "source": "07193c17304e4af882fce4d5760dfbc4a1a7636e",
   "connect": "8a3ed7efd362ca55e597f3a186f3a472d8ff8bc2",
   "daemon": "0.21.0",
   "kit": "0.1.0",
-  "kit_sha256": "849cc8ce5d48d8bcc6800f2fd680b47da7bcc57c6bc0f560eaba499a787580c7",
+  "kit_sha256": "ea823cf98f5a1776438df106859a20bad711ad45682d1c56c9c7a3b0bd45f455",
   "playwright": "1.64.1",
   "archive_sha256": "175227e148b1b3701423f3574f75bd969ef57575886c086b3e323f785164444d",
   "manifest_sha256": "29ac926bcf5101da97332af8a11b73fd3d07754b3a191a64841110538f5f7350"
