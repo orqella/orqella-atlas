@@ -48,7 +48,10 @@ bash tests/release.sh
 The input step downloads the exact public daemon and kit versions. It checks
 the signed daemon inventory, the signed kit checksum and the reviewed kit
 hash **before** extracting either. It exports only the pinned Atlas project
-and Connect files from Git. The build collects a Connect report, packs it
+and `tests/fixtures/connect-v1` from two public core revisions. The fixture
+commit (`connect_fixture`) must contain the reviewed website source revision
+(`connect`) and pass its checksum list. No website access is required.
+The build collects a Connect report, packs it
 into the manifest, verifies both reviewed hashes and reruns that single
 archive across browser and simulated Desktop, Android and iOS. `matrix.json`
 records the results; live Connect and real devices need separate verification.

@@ -18,15 +18,17 @@ bash scripts/verify-inputs.sh "$work"
 
 # Export committed files only. Never use the repository's embedded UI,
 # implementation, build output or private module/client checkouts.
+git init --quiet --bare "$work/core.git"
+git -C "$work/core.git" remote add origin https://github.com/orqella/orqella.git
 export_tree() {
-  local dir=$1 repository=$2 commit=$3
-  shift 3
+  local dir=$1 commit=$2 path=$3
   [[ $commit =~ ^[0-9a-f]{40}$ ]]
-  git init --quiet "$work/$dir"
-  git -C "$work/$dir" remote add origin "https://github.com/orqella/$repository.git"
-  git -C "$work/$dir" fetch --quiet --depth=1 --no-tags --filter=blob:none origin "$commit"
-  test "$(git -C "$work/$dir" rev-parse FETCH_HEAD)" = "$commit"
-  git -C "$work/$dir" archive "$commit" "$@" | tar -xf - -C "$work/$dir"
+  git -C "$work/core.git" fetch --quiet --depth=1 --no-tags --filter=blob:none origin "$commit"
+  test "$(git -C "$work/core.git" rev-parse FETCH_HEAD)" = "$commit"
+  mkdir -p "$work/$dir"
+  git -C "$work/core.git" archive "$commit:$path" | tar -xf - -C "$work/$dir"
 }
-export_tree source orqella "$(jq -er .source release.json)" examples/atlas
-export_tree site orqella.io "$(jq -er .connect release.json)" connect connect-sw.js
+export_tree source/examples/atlas "$(jq -er .source release.json)" examples/atlas
+export_tree site "$(jq -er .connect_fixture release.json)" tests/fixtures/connect-v1
+jq -er .connect release.json | cmp - "$work/site/SOURCE"
+(cd "$work/site" && sha256sum --strict -c SHA256SUMS)
