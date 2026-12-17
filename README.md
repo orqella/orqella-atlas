@@ -1,8 +1,8 @@
 # Atlas dashboard releases
 
 `orqella/orqella-atlas` distributes signed releases of `io.orqella.examples.atlas`.
-The [source](https://github.com/orqella/orqella/tree/093cb22c72e3b87cf4c1112c8ab721136e14ed25/examples/atlas)
-lives in core. This repository holds release pins, verification and automation.
+The [source](https://github.com/orqella/orqella/tree/07193c17304e4af882fce4d5760dfbc4a1a7636e/examples/atlas)
+lives in core. This repository holds [release pins](release.json), verification and automation.
 Atlas has its own signing identity and update channel.
 
 ## Install a published release
@@ -54,7 +54,8 @@ archive across browser and simulated Desktop, Android and iOS. `matrix.json`
 records the results; live Connect and real devices need separate verification.
 The release test uses temporary keys and a simulated draft.
 
-For a new version, update the source pin independently of the kit pin.
+For a new version, update the source pin and the source link above together,
+independently of the kit pin.
 Review both hashes from a fresh build with the public kit's Atlas instructions
 before committing `release.json`. Check the matrix and native device evidence.
 Manual workflow runs and pull requests only check candidates.

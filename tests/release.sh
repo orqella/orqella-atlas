@@ -3,6 +3,11 @@
 # grant this job the signing environment or access to a real release.
 set -euo pipefail
 unset ATLAS_MINISIGN_KEY_B64 ATLAS_MINISIGN_PASSWORD GH_TOKEN GITHUB_TOKEN
+source_commit=$(jq -er .source release.json)
+grep -Fq "[source](https://github.com/orqella/orqella/tree/$source_commit/examples/atlas)" README.md || {
+  echo "README source link does not match release.json" >&2
+  exit 1
+}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/bin"
