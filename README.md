@@ -75,13 +75,14 @@ Manual workflow runs and pull requests only check candidates.
 1. Commit the reviewed **public** `atlas.pub` in minisign format. A move to
    SLH-DSA requires verifier-capable clients and separate approval of the
    new Atlas publisher. Preserve `.minisig` asset names for discovery. Restrict
-   the GitHub `atlas-signing` environment to approved `shell-v*` tags and
-   require release reviewer approval. Keep `ATLAS_MINISIGN_KEY_B64` (base64
+   the GitHub `atlas-signing` environment to `shell-v*` tags. Keep
+   `ATLAS_MINISIGN_KEY_B64` (base64
    of the dedicated Atlas private key file) and `ATLAS_MINISIGN_PASSWORD`
    (if encrypted) in that environment only. Never reuse the official key.
-2. After release approval, push the exact `shell-vVERSION` tag for the
-   reviewed commit. Inspect the read-only job's matrix and archive before
-   authorizing the protected job. Only its signing step receives the secrets.
+2. Run the read-only candidate workflow and inspect its matrix and archive
+   before pushing `shell-vVERSION` at the reviewed commit. The tag triggers
+   a fresh candidate check, then automatic signing with no deployment review.
+   Only the signing step receives the secrets.
 3. The publisher checks the remote tag, creates one draft and verifies the
    four downloaded assets, signature, inventory and tag before promotion.
    A failed draft stays private. Investigate before retrying; the workflow
