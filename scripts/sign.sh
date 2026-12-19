@@ -12,6 +12,6 @@ trap 'rm -f "$key"' EXIT
 printf '%s' "$secret" | base64 -d > "$key"
 unset secret
 printf '%s\n' "$password" | setsid --wait minisign -S -s "$key" \
-  -m dist/ORQELLA_SHELL_V2.json -t "version:${1#shell-v}"
+  -m dist/ORQELLA_SHELL_V2.json -x dist/ORQELLA_SHELL_V2.json.minisig -t "version:${1#shell-v}"
 unset password
 bash scripts/verify.sh "$1" dist signed

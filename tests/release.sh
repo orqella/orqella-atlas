@@ -75,7 +75,7 @@ cp dedicated.pub atlas.pub
 reject sign official.key
 rm "$manifest.minisig"
 reject check
-minisign -S -s atlas.key -m "$manifest" -t "version:9.9.9"
+minisign -S -s atlas.key -m "$manifest" -x "$manifest.minisig" -t "version:9.9.9"
 reject check
 rm "$manifest.minisig"
 sign atlas.key

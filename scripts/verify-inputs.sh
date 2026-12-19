@@ -10,10 +10,10 @@ cd "$work/downloads"
 archive="orqella-shell-kit-$kit.tar.gz"
 binary="orqella-$daemon-linux-x86_64.tar.gz"
 key="$root/orqella-update.pub"
-test "$(minisign -VHQ -p "$key" -m "$archive.sha256")" = "Orqella Shell Kit $kit"
+test "$(minisign -VHQ -p "$key" -m "$archive.sha256" -x "$archive.sha256.minisig")" = "Orqella Shell Kit $kit"
 printf '%s  %s\n' "$expected" "$archive" | cmp - "$archive.sha256"
 sha256sum "$archive" | cmp - "$archive.sha256"
-comment=$(minisign -VHQ -p "$key" -m ORQELLA_UPDATE.json)
+comment=$(minisign -VHQ -p "$key" -m ORQELLA_UPDATE.json -x ORQELLA_UPDATE.json.minisig)
 commit=$(jq -er --arg version "$daemon" '
   select(.schema == 2 and .channel == "stable" and .version == $version) | .commit
 ' ORQELLA_UPDATE.json)

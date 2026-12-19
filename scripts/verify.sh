@@ -40,6 +40,6 @@ if [[ $3 == signed || -e $root/atlas.pub ]]; then
   material() { printf '%s' "$1" | base64 -d | tail -c 32 | sha256sum; }
   test "$(material "$key")" != "$(material "$official")"
   if [[ $3 == signed ]]; then
-    test "$(minisign -VHQ -P "$key" -m "$manifest")" = "version:$version"
+    test "$(minisign -VHQ -P "$key" -m "$manifest" -x "$manifest.minisig")" = "version:$version"
   fi
 fi

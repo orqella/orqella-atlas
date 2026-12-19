@@ -27,8 +27,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y minisign
+          source scripts/ci-minisign.sh
           mkdir "$RUNNER_TEMP/inputs"
           bash scripts/inputs.sh "$RUNNER_TEMP/inputs"
       - name: Check shared-origin Connect and all declared clients
@@ -73,8 +72,7 @@ jobs:
       - name: Recheck tagged bytes and dedicated public key
         run: |
           set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y minisign
+          source scripts/ci-minisign.sh
           test -s atlas.pub
           bash scripts/verify.sh "$GITHUB_REF_NAME" dist candidate
       - name: Sign the verified manifest

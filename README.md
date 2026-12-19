@@ -36,7 +36,7 @@ choose **Open official UI once**. If Atlas cannot start, visit
 
 ## Verify a candidate
 
-Use a fresh Linux x86-64 checkout with Git, GitHub CLI, GNU tar, jq, minisign,
+Use a fresh Linux x86-64 checkout with Git, GitHub CLI, GNU tar, jq, Minisign 2,
 Node 22 and Chromium via the Playwright version in `release.json`. Set
 `PLAYWRIGHT_MODULE` to the absolute path to `playwright/index.mjs`. Use an
 empty working directory for downloaded inputs and a clean checkout without
@@ -71,7 +71,9 @@ Manual workflow runs and pull requests only check candidates.
 
 ## Protected release
 
-1. Commit the reviewed **public** `atlas.pub` in minisign format. Restrict
+1. Commit the reviewed **public** `atlas.pub` in minisign format. A move to
+   SLH-DSA requires verifier-capable clients and separate approval of the
+   new Atlas publisher. Preserve `.minisig` asset names for discovery. Restrict
    the GitHub `atlas-release` environment to approved `shell-v*` tags and
    require release reviewer approval. Keep `ATLAS_MINISIGN_KEY_B64` (base64
    of the dedicated Atlas private key file) and `ATLAS_MINISIGN_PASSWORD`
