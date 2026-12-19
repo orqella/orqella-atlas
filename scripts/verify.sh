@@ -36,7 +36,7 @@ if [[ $3 == signed || -e $root/atlas.pub ]]; then
   # Compare key material, not the untrusted comment or changeable key ID.
   key=$(sed -n '2p' "$root/atlas.pub")
   official=$(sed -n '2p' "$root/orqella-update.pub")
-  [[ ${#key} == 56 && ${#official} == 56 ]]
+  [[ $key =~ ^U0[wxyz][A-Za-z0-9+/]{53}$ && $official =~ ^U0[wxyz][A-Za-z0-9+/]{53}$ ]]
   material() { printf '%s' "$1" | base64 -d | tail -c 32 | sha256sum; }
   test "$(material "$key")" != "$(material "$official")"
   if [[ $3 == signed ]]; then

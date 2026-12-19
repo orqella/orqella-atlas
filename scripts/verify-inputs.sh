@@ -10,6 +10,7 @@ cd "$work/downloads"
 archive="orqella-shell-kit-$kit.tar.gz"
 binary="orqella-$daemon-linux-x86_64.tar.gz"
 key="$root/orqella-update.pub"
+[[ $(sed -n '2p' "$key") =~ ^U0[wxyz][A-Za-z0-9+/]{53}$ ]] || { echo "expected a Minisign 2 SLH-DSA key" >&2; exit 1; }
 test "$(minisign -VHQ -p "$key" -m "$archive.sha256" -x "$archive.sha256.minisig")" = "Orqella Shell Kit $kit"
 printf '%s  %s\n' "$expected" "$archive" | cmp - "$archive.sha256"
 sha256sum "$archive" | cmp - "$archive.sha256"
