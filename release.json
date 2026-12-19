@@ -1,12 +1,12 @@
 {
-  "version": "0.1.1",
-  "source": "791faab49464d5144994406f49944635ebfb1569",
+  "version": "0.1.4",
+  "source": "9e227162743adc796f53f0b515a0d967450a131c",
   "connect": "8a3ed7efd362ca55e597f3a186f3a472d8ff8bc2",
   "connect_fixture": "f0939b1c738a2e198723bdb8a9a3a15129ad202c",
-  "daemon": "0.21.0",
-  "kit": "0.1.1",
-  "kit_sha256": "b76d2d636eb38b6744b1026dd31768160704693b8ed265c3834879668cf97a4b",
+  "daemon": "0.25.0",
+  "kit": "0.1.4",
+  "kit_sha256": "a231c9e2752d47de190fd910056d07e4a77686e64a3ea5132e55ffc0469aac1e",
   "playwright": "1.64.1",
-  "archive_sha256": "1119db01aac2e3be88b93e8ad32a90e02e2e926fba20c01a09dc7e4059b45a24",
-  "manifest_sha256": "73029506dd899fbeb11a33f03754986fd3fb0116efd700ee868b3556646789a1"
+  "archive_sha256": "fe7dae3ce76bef0d344d1f78bfe3335f4c32cb3b63178cf5fdb8580273c5113c",
+  "manifest_sha256": "b7c6739a87800dad7e5b088adfb2af5ba1c9ae9800d307459dd5914b0ed06406"
 }

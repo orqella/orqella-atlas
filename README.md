@@ -1,13 +1,15 @@
 # Atlas dashboard releases
 
 `orqella/orqella-atlas` distributes signed releases of `io.orqella.examples.atlas`.
-The [source](https://github.com/orqella/orqella/tree/791faab49464d5144994406f49944635ebfb1569/examples/atlas)
+The [source](https://github.com/orqella/orqella/tree/9e227162743adc796f53f0b515a0d967450a131c/examples/atlas)
 lives in core. This repository holds [release pins](release.json), verification and automation.
 Atlas has its own signing identity and update channel.
 
 ## Install a published release
 
-Use Orqella 0.21.0 or later with HTTP 1.1 and client adapter 1. Save
+Use Orqella 0.25.0 on the sending and receiving hubs for multi-machine
+**Sync**. Choose **Use local modules** to apply a local template instead.
+Atlas uses HTTP 1.1 and client adapter 1. Save
 [`atlas.pub`](atlas.pub) from the reviewed release tag. Confirm the SHA-256
 fingerprint with the publisher through a trusted channel before using it.
 The official update key in this repository verifies build tools only.
@@ -83,5 +85,5 @@ Manual workflow runs and pull requests only check candidates.
    refuses to replace an existing release or reuse a draft. Publish corrections
    under a new version.
 4. After publication, download the four assets into an empty directory and
-   run `bash scripts/verify.sh shell-v0.1.1 DIRECTORY signed` from the matching
+   run `bash scripts/verify.sh shell-v0.1.4 DIRECTORY signed` from the matching
    checkout. Repeat the install and recovery checks on a disposable hub.
