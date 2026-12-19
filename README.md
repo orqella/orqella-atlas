@@ -75,7 +75,7 @@ Manual workflow runs and pull requests only check candidates.
 1. Commit the reviewed **public** `atlas.pub` in minisign format. A move to
    SLH-DSA requires verifier-capable clients and separate approval of the
    new Atlas publisher. Preserve `.minisig` asset names for discovery. Restrict
-   the GitHub `atlas-release` environment to approved `shell-v*` tags and
+   the GitHub `atlas-signing` environment to approved `shell-v*` tags and
    require release reviewer approval. Keep `ATLAS_MINISIGN_KEY_B64` (base64
    of the dedicated Atlas private key file) and `ATLAS_MINISIGN_PASSWORD`
    (if encrypted) in that environment only. Never reuse the official key.

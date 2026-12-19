@@ -57,7 +57,7 @@ jobs:
     if: github.repository == 'orqella/orqella-atlas' && github.event_name == 'push' && github.ref_type == 'tag'
     needs: candidate
     runs-on: ubuntu-24.04
-    environment: atlas-release
+    environment: atlas-signing
     permissions:
       contents: write
     steps:
