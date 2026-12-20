@@ -1,13 +1,14 @@
 # Atlas dashboard releases
 
 `orqella/orqella-atlas` distributes signed releases of `io.orqella.examples.atlas`.
-The [source](https://github.com/orqella/orqella/tree/6474a232fe7bcb31ab43bf7e7b091a0123354de7/examples/atlas)
+The [source](https://github.com/orqella/orqella/tree/f572996ae2e38f3352c33a877799e6f39601aaa8/examples/atlas)
 lives in core. This repository holds [release pins](release.json), verification and automation.
 Atlas has its own signing identity and update channel.
 
 ## Install a published release
 
 Use Orqella 0.26.0 or later and approve the new SLH-DSA publisher.
+For module instances, use Core 0.27.0 or later on each participating machine.
 Use matching hubs for multi-machine
 **Sync**. Choose **Use local modules** to apply a local template instead.
 Atlas uses HTTP 1.1 and client adapter 1. Save
@@ -65,7 +66,10 @@ records the results; live Connect and real devices need separate verification.
 The release test uses temporary keys and a simulated draft.
 
 For a new version, update the source pin and the source link above together,
-independently of the kit pin.
+independently of the kit pin. `source_version` identifies the upstream
+example. The signed product uses `version`, which can advance independently
+when repackaging the same source. Only the generated manifest's version
+changes before Connect and client testing.
 Review both hashes from a fresh build with the public kit's Atlas instructions
 before committing `release.json`. Check the matrix and native device evidence.
 Manual workflow runs and pull requests only check candidates.
@@ -89,5 +93,5 @@ Manual workflow runs and pull requests only check candidates.
    refuses to replace an existing release or reuse a draft. Publish corrections
    under a new version.
 4. After publication, download the four assets into an empty directory and
-   run `bash scripts/verify.sh shell-v0.1.5 DIRECTORY signed` from the matching
+   run `bash scripts/verify.sh shell-v0.1.7 DIRECTORY signed` from the matching
    checkout. Repeat the install and recovery checks on a disposable hub.

@@ -5,9 +5,11 @@ kit=$work/kit
 src=$work/source/examples/atlas
 version=$(jq -er .version release.json)
 [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-test "$(jq -er .version "$src/shell.json")" = "$version"
+test "$(jq -er .version "$src/shell.json")" = "$(jq -er .source_version release.json)"
 export ORQELLA="$work/orqella" ORQELLA_CONNECT_SITE="$work/site" ORQELLA_HOME="$work/home"
 sh "$src/build.sh" "$kit" "$work/build"
+# The signed product can advance without rewriting a published Kit example.
+jq --arg version "$version" '.version = $version' "$src/shell.json" > "$work/build/shell.json"
 profiles=$(jq -er '.product.profiles | join(",")' "$src/shell.json")
 node "$kit/conformance/run.mjs" "$ORQELLA" "$work/build" "$profiles" \
   "$src/navigation.json" > "$work/browser.json"
