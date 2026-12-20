@@ -1,4 +1,15 @@
-# Atlas dashboard releases
+# Atlas: an example dashboard for testing Orqella
+
+Atlas is a working alternative to Orqella’s default dashboard. We use it to
+test whether you can switch dashboards, open modules on another machine,
+and switch back without losing your workspace. We test the same Atlas build
+in a browser, through Connect, and with simulated Desktop, Android and iOS clients.
+
+If you’re building your own dashboard, Atlas shows how to use the public
+Shell Kit without depending on the official dashboard’s source code.
+You don’t need Atlas for everyday use of Orqella.
+
+## About this repository
 
 `orqella/orqella-atlas` distributes signed releases of `io.orqella.examples.atlas`.
 The [source](https://github.com/orqella/orqella/tree/f572996ae2e38f3352c33a877799e6f39601aaa8/examples/atlas)
