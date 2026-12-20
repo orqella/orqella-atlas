@@ -1,7 +1,7 @@
 # Atlas dashboard releases
 
 `orqella/orqella-atlas` distributes signed releases of `io.orqella.examples.atlas`.
-The [source](https://github.com/orqella/orqella/tree/5c89a2163cee0375407ce1b731f5a42cfe868501/examples/atlas)
+The [source](https://github.com/orqella/orqella/tree/6474a232fe7bcb31ab43bf7e7b091a0123354de7/examples/atlas)
 lives in core. This repository holds [release pins](release.json), verification and automation.
 Atlas has its own signing identity and update channel.
 
